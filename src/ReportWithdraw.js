@@ -7,6 +7,7 @@ import {
     StyleSheet,
     Image
 } from "react-native";
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
 //Moment date
 import moment from "moment";
@@ -189,14 +190,15 @@ class ReportWithdraw extends Component {
 
     render() {
         return (
-
+            <SafeAreaInsetsContext.Consumer>
+            {(insets) => (
             <View style={{flex: 1}}>
                 {/* Flex vertical of 1/10 */}
-                <View style={{flex: 1, backgroundColor: "white"}}>
+                <View style={{flex: 1, backgroundColor: "white", paddingTop: insets?.top ?? 0}}>
                     <TouchableOpacity
                         onPress={() =>  this.props.onCloseReport()}
                     >
-                        <Text style={{fontSize: 20, padding: 20, fontWeight: "bold"}}>X</Text>
+                        <Text style={{fontSize: 20, paddingHorizontal: 20, paddingVertical: 12, fontWeight: "bold"}}>X</Text>
                     </TouchableOpacity>
                 </View>
 
@@ -272,7 +274,7 @@ class ReportWithdraw extends Component {
                 {/** Verify if is user bank account */}
                 { !this.props.isBankAccount ? (
 
-                  <View style={{ flex: 1, justifyContent: 'center' }}>{/* Flex vertical of 1/10 */}
+                  <View style={{ flex: 1, justifyContent: 'center', paddingBottom: (insets?.bottom ?? 0) + 8 }}>{/* Flex vertical of 1/10 */}
                       <TouchableOpacity
                           style={{ borderRadius: 3, padding: 10, elevation: 2,marginHorizontal: 30, backgroundColor: this.props.buttonColor }}
                           onPress={() =>  this.props.navigateBankScreen && this.props.navigateBankScreen()}
@@ -281,7 +283,7 @@ class ReportWithdraw extends Component {
                       </TouchableOpacity>
                   </View>
                 ) : (
-                  <View style={{ flex: 1, justifyContent: 'center' }}>{/* Flex vertical of 1/10 */}
+                  <View style={{ flex: 1, justifyContent: 'center', paddingBottom: (insets?.bottom ?? 0) + 8 }}>{/* Flex vertical of 1/10 */}
                       <TouchableOpacity
                           style={{ borderRadius: 3, padding: 10, elevation: 2,marginHorizontal: 30, backgroundColor: this.props.buttonColor }}
                           onPress={() =>  this.props.onGoToAddScreen()}
@@ -292,7 +294,8 @@ class ReportWithdraw extends Component {
                 )}
 
             </View>
-
+            )}
+            </SafeAreaInsetsContext.Consumer>
         )
     }
 }
