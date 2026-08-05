@@ -19,6 +19,7 @@ import {
 } from "react-native";
 import Colors from '../../../App/Themes/Colors';
 import {Picker} from '@react-native-picker/picker';
+import Toolbar from './Toolbar';
 import { Header } from '@react-navigation/stack';
 import { useHeaderHeight } from 'react-navigation-stack';
 
@@ -191,25 +192,13 @@ class AddWithdraw extends Component {
                     enabled
                 >
                     <ScrollView style={styles.parentContainer} keyboardShouldPersistTaps="handled">
-                        <View style={{flex: 1, flexDirection: "row"}}>
-                            <TouchableOpacity
-                                onPress={() =>  this.props.onCloseAdd()}
-                            >
-                                <Text style={{fontSize: 20, paddingLeft: 20, paddingTop: 20, fontWeight: "bold"}}>
-                                    X
-                                </Text>
-                            </TouchableOpacity>
-                            <View style={{
-                                position: 'absolute',
-                                width: Dimensions.get('window').width,
-                                justifyContent: 'center',
-                                alignItems: 'center'}}
-                            >
-                                <Text style={{ top: 20, fontWeight: "bold", fontSize: 20 }}>
-                                    {this.strings.transfer}
-                                </Text>
-                            </View>
-                        </View>
+                        {/* Padronizado para o padrao ScreenHeader do app (seta 24dp,
+                            alvo 48dp, linha 56dp, inset via useSafeAreaInsets no
+                            Toolbar). Mantem onCloseAdd (troca de estado interno). */}
+                        <Toolbar
+                            onPress={() => this.props.onCloseAdd()}
+                            title={this.strings.transfer}
+                        />
 
 
                         <View style={{flex: 8}}>{/* Flex vertical of 8/10 */}

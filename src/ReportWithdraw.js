@@ -7,6 +7,7 @@ import {
     StyleSheet,
     Image
 } from "react-native";
+import Toolbar from './Toolbar';
 
 //Moment date
 import moment from "moment";
@@ -191,14 +192,10 @@ class ReportWithdraw extends Component {
         return (
 
             <View style={{flex: 1}}>
-                {/* Flex vertical of 1/10 */}
-                <View style={{flex: 1, backgroundColor: "white"}}>
-                    <TouchableOpacity
-                        onPress={() =>  this.props.onCloseReport()}
-                    >
-                        <Text style={{fontSize: 20, padding: 20, fontWeight: "bold"}}>X</Text>
-                    </TouchableOpacity>
-                </View>
+                {/* Padronizado para o padrao ScreenHeader do app (seta 24dp,
+                    alvo 48dp, linha 56dp, inset via useSafeAreaInsets no
+                    Toolbar). Mantem onCloseReport como o antigo botao "X" fazia. */}
+                <Toolbar onPress={() => this.props.onCloseReport()} />
 
                 {this.state.withdrawals && this.state.withdrawals.length > 0 ? (
                     <View style={{flex: 8}}>{/* Flex vertical of 8/10 */}
